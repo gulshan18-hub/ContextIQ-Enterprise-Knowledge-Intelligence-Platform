@@ -218,3 +218,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ContextIQ project files
+node_modules/
+coverage/
+.env.*
+!.env.example
+uploads/
+*.log
+/backend/contextiq.db
+.vscode/*
+!.vscode/extensions.json
