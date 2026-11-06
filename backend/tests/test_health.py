@@ -1,26 +1,23 @@
-from fastapi.testclient import TestClient
-
 import app.api.health as health_module
-from app.main import app
-
-client = TestClient(app)
 
 
-def test_liveness_endpoint_reports_api_process() -> None:
+def test_liveness_endpoint_reports_api_process(client) -> None:
     response = client.get("/api/v1/health/live")
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
 
 
-def test_readiness_endpoint_reports_database_status() -> None:
+def test_readiness_endpoint_reports_database_status(client) -> None:
     response = client.get("/api/v1/health/ready")
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
 
 
-def test_readiness_endpoint_returns_503_when_database_is_unavailable(monkeypatch) -> None:
+def test_readiness_endpoint_returns_503_when_database_is_unavailable(
+    client, monkeypatch
+) -> None:
     monkeypatch.setattr(health_module, "database_is_ready", lambda: False)
 
     response = client.get("/api/v1/health/ready")

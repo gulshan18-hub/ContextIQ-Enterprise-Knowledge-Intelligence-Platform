@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.example
+**/.env
+**/.venv
+**/venv
+**/__pycache__
+**/.pytest_cache
+**/node_modules
+**/dist
+**/coverage
+**/*.db
+**/uploads
+backend/contextiq_backend.egg-info

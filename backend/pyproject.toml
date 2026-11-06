@@ -6,12 +6,15 @@ build-backend = "setuptools.build_meta"
 name = "contextiq-backend"
 version = "0.1.0"
 description = "ContextIQ enterprise knowledge intelligence API"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.12,<3.15"
 dependencies = [
     "alembic>=1.14,<2.0",
+    "email-validator>=2.2,<3.0",
     "fastapi>=0.115,<1.0",
-    "pgvector>=0.3,<1.0",
-    "psycopg>=3.2,<4.0",
+    "pymupdf>=1.24,<2.0",
+    "python-docx>=1.1,<2.0",
+    "python-multipart>=0.0.20,<1.0",
+    "psycopg[binary]>=3.2,<4.0",
     "pydantic-settings>=2.7,<3.0",
     "python-dotenv>=1.0,<2.0",
     "sqlalchemy>=2.0,<3.0",
@@ -20,7 +23,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "httpx>=0.28,<1.0",
+    "httpx2>=2.16,<3.0",
     "pytest>=8.3,<9.0",
 ]
 
